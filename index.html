@@ -60,23 +60,210 @@
         <span><kbd>M</kbd> Mute</span>
       </div>
 
-      <!-- Menu Overlay -->
-      <div id="overlayMenu" class="overlay">
-        <div class="panel panel-hero">
-          <div class="eyebrow">TOP-DOWN STEALTH</div>
-          <h1 class="title">MUSEUM<span>HEIST</span></h1>
-          <p class="subtitle">
-            Slip past patrolling guards, evade security cameras, disarm laser grids,
-            and escape with the priceless artifacts.
-          </p>
-          <div class="button-row">
-            <button id="btnStart" class="btn btn-primary">START HEIST</button>
+      <!-- Premium Main Menu Overlay -->
+      <div id="overlayMenu" class="overlay menu-overlay">
+        <!-- Decorative CSS Spotlights & Stealth Vignette -->
+        <div class="menu-spotlight spotlight-left"></div>
+        <div class="menu-spotlight spotlight-right"></div>
+        <div class="menu-grid-glow"></div>
+
+        <!-- Home Menu View -->
+        <div id="menuHome" class="menu-stage">
+          <div class="museum-crest">
+            <span class="crest-line"></span>
+            <span class="crest-gem">◆</span>
+            <span class="crest-text">MIDNIGHT STEALTH EDITION</span>
+            <span class="crest-gem">◆</span>
+            <span class="crest-line"></span>
           </div>
-          <div class="legend">
+
+          <h1 class="hero-title" aria-label="MUSEUM HEIST">
+            <span class="hero-title-top">MUSEUM</span>
+            <span class="hero-title-bottom">HEIST</span>
+          </h1>
+
+          <p class="hero-tagline">
+            Slip past patrolling guards, evade sweeping cameras, disarm laser grids,
+            and vanish with the world's most priceless artifacts.
+          </p>
+
+          <nav class="menu-actions" aria-label="Main Menu">
+            <button id="btnStart" class="menu-btn menu-btn-primary">
+              <span class="menu-btn-icon">▶</span>
+              <span>PLAY</span>
+            </button>
+            <div class="menu-btn-grid">
+              <button id="btnLevelSelect" class="menu-btn menu-btn-secondary">
+                <span class="menu-btn-icon">◆</span>
+                <span>LEVEL SELECT</span>
+              </button>
+              <button id="btnHowToPlay" class="menu-btn menu-btn-secondary">
+                <span class="menu-btn-icon">?</span>
+                <span>HOW TO PLAY</span>
+              </button>
+              <button id="btnSettings" class="menu-btn menu-btn-secondary">
+                <span class="menu-btn-icon">⚙</span>
+                <span>SETTINGS</span>
+              </button>
+              <button id="btnCredits" class="menu-btn menu-btn-secondary">
+                <span class="menu-btn-icon">★</span>
+                <span>CREDITS</span>
+              </button>
+            </div>
+          </nav>
+
+          <div class="menu-footer-legend">
             <div><span class="dot dot-loot"></span> Artifact</div>
             <div><span class="dot dot-guard"></span> Guard</div>
             <div><span class="dot dot-laser"></span> Laser</div>
             <div><span class="dot dot-exit"></span> Exit Vault</div>
+          </div>
+        </div>
+
+        <!-- Level Selection Sub-Panel -->
+        <div id="menuLevels" class="panel panel-wide menu-subpanel hidden">
+          <div class="eyebrow">BLUEPRINT ARCHIVE</div>
+          <h2 class="panel-title">LEVEL SELECT</h2>
+          <p class="subtitle">Choose a museum wing to infiltrate.</p>
+
+          <div id="levelCards" class="level-grid">
+            <button class="level-card" data-level="0">
+              <div class="level-card-header">
+                <span class="level-num">FLOOR 01</span>
+                <span class="level-diff diff-easy">EASY</span>
+              </div>
+              <h3 class="level-card-title">The Marble Atrium</h3>
+              <p class="level-card-desc">1 Guard · 1 Artifact · Classic infiltration route.</p>
+              <span class="level-card-cta">INFILTRATE →</span>
+            </button>
+
+            <button class="level-card" data-level="1">
+              <div class="level-card-header">
+                <span class="level-num">FLOOR 02</span>
+                <span class="level-diff diff-med">MEDIUM</span>
+              </div>
+              <h3 class="level-card-title">The Laser Gallery</h3>
+              <p class="level-card-desc">2 Guards · Pulsing Lasers · Override Console · 2 Artifacts.</p>
+              <span class="level-card-cta">INFILTRATE →</span>
+            </button>
+
+            <button class="level-card" data-level="2">
+              <div class="level-card-header">
+                <span class="level-num">FLOOR 03</span>
+                <span class="level-diff diff-hard">HARD</span>
+              </div>
+              <h3 class="level-card-title">The Crown Vault</h3>
+              <p class="level-card-desc">3 Guards · 2 Cameras · Laser Grid · 3 Artifacts.</p>
+              <span class="level-card-cta">INFILTRATE →</span>
+            </button>
+          </div>
+
+          <div class="button-row subpanel-footer">
+            <button class="btn btn-ghost btn-back-menu">← BACK TO MENU</button>
+          </div>
+        </div>
+
+        <!-- How To Play Sub-Panel -->
+        <div id="menuHowTo" class="panel panel-wide menu-subpanel hidden">
+          <div class="eyebrow">FIELD MANUAL</div>
+          <h2 class="panel-title">HOW TO PLAY</h2>
+
+          <div class="howto-grid">
+            <div class="howto-card">
+              <h3>CONTROLS</h3>
+              <ul class="howto-list">
+                <li><kbd>WASD</kbd> / <kbd>Arrows</kbd> — Move silently through galleries</li>
+                <li><kbd>Shift</kbd> — Sprint (faster, louder footsteps)</li>
+                <li><kbd>C</kbd> / <kbd>Ctrl</kbd> — Sneak (quiet, slower alert fill)</li>
+                <li><kbd>E</kbd> — Use security console to disable lasers</li>
+                <li><kbd>R</kbd> — Quick restart current floor</li>
+                <li><kbd>P</kbd> / <kbd>Esc</kbd> — Pause game</li>
+                <li><kbd>M</kbd> — Mute / unmute audio</li>
+              </ul>
+            </div>
+
+            <div class="howto-card">
+              <h3>STEALTH TIPS</h3>
+              <ul class="howto-list">
+                <li>Stay outside <strong>yellow guard cones</strong> and <strong>blue camera beams</strong>.</li>
+                <li>Walls block sightlines — hug marble pillars to evade patrols.</li>
+                <li>Watch the pulsing <strong>laser grids</strong> or disarm them at consoles.</li>
+                <li>Collect <strong>all artifacts</strong> on a floor to unlock the green exit vault.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="button-row subpanel-footer">
+            <button class="btn btn-ghost btn-back-menu">← BACK TO MENU</button>
+          </div>
+        </div>
+
+        <!-- Settings Sub-Panel -->
+        <div id="menuSettings" class="panel menu-subpanel hidden">
+          <div class="eyebrow">SYSTEM PREFERENCES</div>
+          <h2 class="panel-title">SETTINGS</h2>
+
+          <div class="settings-list">
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Sound Effects</div>
+                <div class="setting-desc">Procedural Web Audio footsteps, chimes & alarms</div>
+              </div>
+              <button id="toggleSound" class="toggle-btn is-on" type="button">ON</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Noise Ring Overlay</div>
+                <div class="setting-desc">Show footstep hearing radius while moving</div>
+              </div>
+              <button id="toggleNoiseRing" class="toggle-btn is-on" type="button">ON</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Security Difficulty</div>
+                <div class="setting-desc">Adjusts guard speed and alert detection rate</div>
+              </div>
+              <select id="selectDifficulty" class="setting-select" aria-label="Security Difficulty">
+                <option value="normal">Normal</option>
+                <option value="relaxed">Relaxed</option>
+                <option value="expert">Expert</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="button-row subpanel-footer">
+            <button class="btn btn-ghost btn-back-menu">← BACK TO MENU</button>
+          </div>
+        </div>
+
+        <!-- Credits Sub-Panel -->
+        <div id="menuCredits" class="panel menu-subpanel hidden">
+          <div class="eyebrow">CURATOR'S PLAQUE</div>
+          <h2 class="panel-title">CREDITS</h2>
+
+          <div class="credits-box">
+            <div class="credit-item">
+              <span class="credit-role">GAME TITLE</span>
+              <span class="credit-name">MUSEUM HEIST</span>
+            </div>
+            <div class="credit-item">
+              <span class="credit-role">DESIGN & ENGINEERING</span>
+              <span class="credit-name">HTML5 Canvas · Vanilla JavaScript</span>
+            </div>
+            <div class="credit-item">
+              <span class="credit-role">AUDIO ENGINE</span>
+              <span class="credit-name">Procedural Web Audio API</span>
+            </div>
+            <div class="credit-item">
+              <span class="credit-role">SPECIAL THANKS</span>
+              <span class="credit-name">Players & Stealth Game Fans</span>
+            </div>
+          </div>
+
+          <div class="button-row subpanel-footer">
+            <button class="btn btn-ghost btn-back-menu">← BACK TO MENU</button>
           </div>
         </div>
       </div>

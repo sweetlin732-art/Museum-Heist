@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUSEUM HEIST</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="game-shell">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="Museum Heist Game Canvas"></canvas>
+
+      <!-- Top HUD (visible while playing) -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-left">
+          <div class="hud-badge">
+            <span class="hud-label">FLOOR</span>
+            <span id="hudLevel" class="hud-value">1 / 3</span>
+          </div>
+          <div class="hud-badge">
+            <span class="hud-label">LOOT</span>
+            <span id="hudLoot" class="hud-value">0 / 1</span>
+          </div>
+          <div class="hud-badge">
+            <span class="hud-label">SCORE</span>
+            <span id="hudScore" class="hud-value">0</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="hudFloorName" class="hud-floor-name">THE MARBLE ATRIUM</div>
+          <div class="hud-meter-row">
+            <span class="hud-meter-label">ALERT</span>
+            <div class="meter-track">
+              <div id="hudAlertBar" class="meter-fill meter-alert"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-meter-row">
+            <span class="hud-meter-label">STAMINA</span>
+            <div class="meter-track meter-track-sm">
+              <div id="hudStaminaBar" class="meter-fill meter-stamina"></div>
+            </div>
+          </div>
+          <button id="btnMute" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
+          <button id="btnPause" class="icon-btn" title="Pause (P / Esc)" aria-label="Pause Game">⏸</button>
+        </div>
+      </div>
+
+      <!-- Subtle bottom control bar during play -->
+      <div id="controlsHint" class="controls-hint hidden">
+        <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</span>
+        <span><kbd>Shift</kbd> Sprint</span>
+        <span><kbd>C</kbd> / <kbd>Ctrl</kbd> Sneak</span>
+        <span><kbd>E</kbd> Console</span>
+        <span><kbd>R</kbd> Restart</span>
+        <span><kbd>M</kbd> Mute</span>
+      </div>
+
+      <!-- Menu Overlay -->
+      <div id="overlayMenu" class="overlay">
+        <div class="panel panel-hero">
+          <div class="eyebrow">TOP-DOWN STEALTH</div>
+          <h1 class="title">MUSEUM<span>HEIST</span></h1>
+          <p class="subtitle">
+            Slip past patrolling guards, evade security cameras, disarm laser grids,
+            and escape with the priceless artifacts.
+          </p>
+          <div class="button-row">
+            <button id="btnStart" class="btn btn-primary">START HEIST</button>
+          </div>
+          <div class="legend">
+            <div><span class="dot dot-loot"></span> Artifact</div>
+            <div><span class="dot dot-guard"></span> Guard</div>
+            <div><span class="dot dot-laser"></span> Laser</div>
+            <div><span class="dot dot-exit"></span> Exit Vault</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="overlayPause" class="overlay hidden">
+        <div class="panel">
+          <h2 class="panel-title">PAUSED</h2>
+          <p class="subtitle">Catch your breath. The guards keep their routes.</p>
+          <div class="button-row">
+            <button id="btnResume" class="btn btn-primary">RESUME</button>
+            <button id="btnRestartPause" class="btn btn-secondary">RESTART FLOOR</button>
+            <button id="btnMenuPause" class="btn btn-ghost">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caught Overlay -->
+      <div id="overlayCaught" class="overlay hidden">
+        <div class="panel panel-danger">
+          <div class="eyebrow eyebrow-danger">ALARM TRIGGERED</div>
+          <h2 class="panel-title">SPOTTED!</h2>
+          <p id="caughtReason" class="subtitle">Security intercepted you in the gallery.</p>
+          <div class="button-row">
+            <button id="btnRetry" class="btn btn-primary">TRY AGAIN</button>
+            <button id="btnMenuCaught" class="btn btn-ghost">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Complete Overlay -->
+      <div id="overlayLevelComplete" class="overlay hidden">
+        <div class="panel panel-gold">
+          <div class="eyebrow eyebrow-gold">FLOOR CLEARED</div>
+          <h2 id="levelCompleteTitle" class="panel-title">CLEAN GETAWAY</h2>
+          <p id="levelCompleteStats" class="subtitle">Bonus secured.</p>
+          <div class="button-row">
+            <button id="btnNextLevel" class="btn btn-primary">NEXT FLOOR</button>
+            <button id="btnMenuLevel" class="btn btn-ghost">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory Overlay -->
+      <div id="overlayVictory" class="overlay hidden">
+        <div class="panel panel-gold">
+          <div class="eyebrow eyebrow-gold">MASTER THIEF</div>
+          <h2 class="panel-title">HEIST COMPLETE</h2>
+          <p id="victoryStats" class="subtitle">All museum floors cleared.</p>
+          <div class="button-row">
+            <button id="btnPlayAgain" class="btn btn-primary">PLAY AGAIN</button>
+            <button id="btnMenuVictory" class="btn btn-ghost">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Scripts (ordered by dependency) -->
+  <script src="js/audio.js"></script>
+  <script src="js/collision.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
